@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>P.E.T Mechanical & Electrical Services</title>
+</head>
+<body>
+<script>
+(()=>{
+  const css=document.createElement("style");
+  css.textContent="*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,system-ui,sans-serif}body{background:#090d16;color:#f8fafc;display:flex;justify-content:center;min-height:100vh}.phone{width:100%;max-width:440px;background:#0f172a;min-height:100vh;display:flex;flex-direction:column;border-left:1px solid #1e293b;border-right:1px solid #1e293b}.hdr{background:linear-gradient(135deg,#0284c7,#1e3a8a);padding:16px;color:#fff;border-bottom:2px solid #38bdf8}.hdr h1{font-size:17px;font-weight:900;letter-spacing:.3px}.hdr p{font-size:11px;opacity:.92;margin-top:3px}.content{flex:1;padding:13px;display:flex;flex-direction:column;gap:12px;padding-bottom:84px}.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:13px}.title{font-size:13px;font-weight:900;color:#38bdf8;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:6px}.bcard{background:#0f172a;border:1px solid #0284c7;border-radius:10px;padding:9px 5px;text-align:center}.bcard strong{display:block;color:#38bdf8;font-size:13px}.bcard span{font-size:10px;color:#94a3b8}.call-box{margin-top:10px;background:linear-gradient(90deg,#059669,#10b981);color:#fff;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:12px;text-decoration:none}.links-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.lbtn{background:#0f172a;border:1px solid #38bdf8;color:#38bdf8;text-align:center;padding:8px;border-radius:8px;font-size:11px;font-weight:800;text-decoration:none}label{display:block;font-size:11px;font-weight:700;color:#94a3b8;margin:8px 0 4px}input,select,textarea{width:100%;background:#0f172a;border:1px solid #475569;color:#fff;padding:9px;border-radius:8px;font-size:13px}.btn{width:100%;background:linear-gradient(180deg,#38bdf8,#0284c7);color:#082f49;border:none;padding:11px;border-radius:9px;font-weight:900;font-size:13px;margin-top:10px;cursor:pointer}.btn-sm{padding:6px 10px;font-size:11px;margin-top:0;width:auto}.nav{position:fixed;bottom:0;width:100%;max-width:440px;background:#020617;border-top:1.5px solid #1e293b;display:grid;grid-template-columns:repeat(4,1fr)}.nbtn{padding:11px 2px;text-align:center;font-size:10px;font-weight:800;color:#64748b;cursor:pointer;background:none;border:none}.nbtn.on{color:#38bdf8;border-top:2px solid #38bdf8}.item{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;margin-top:8px;font-size:12px}.gal-img{width:100%;height:175px;object-fit:cover;border-radius:9px;margin-bottom:8px;border:1.5px solid #38bdf8}.prev-img{width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin-top:8px;border:1px dashed #38bdf8;display:none}";
+  document.head.appendChild(css);
+
+  const st=JSON.parse(localStorage.getItem("pet_hvac_v3")||"null")||{
+    hotline:"0915 997 0612",
+    altPhones:"0917 386 8392 | 0961 574 2382 | (032) 232-0657",
+    address:"Timpolok, Babag, Lapu-Lapu City, Philippines",
+    services:[
+      {name:"Aircon Cleaning (General / Chemical)",price:"PHP 500 starting"},
+      {name:"Aircon Repair & Freon Charging",price:"PHP 500 check-up"},
+      {name:"Aircon Installation & Relocation",price:"PHP 2,500 starting"},
+      {name:"Troubleshooting & Diagnostics",price:"PHP 500 starting"},
+      {name:"Electrical Wirings & Water Motor Pump Repair/Install",price:"PHP 500 starting"},
+      {name:"Appointment for Business Proposals / Site Inspection",price:"Free Estimate"},
+      {name:"Others (Specify in Notes)",price:"Custom Quote"}
+    ],
+    gallery:[
+      {title:"DAIKIN D-Smart Inverter Series",price:"Call for Best Price",desc:"Brand New Split & Cassette Type • Energy Saving R32",img:""},
+      {title:"CONDURA Heavy-Duty Inverter",price:"Call for Best Price",desc:"Brand New Window & Split Type • Built for PH Climate",img:""},
+      {title:"MATRIX Eco Inverter Aircon",price:"Call for Best Price",desc:"Brand New Affordable & Quiet Cooling Units",img:""}
+    ],
+    bookings:[
+      {id:"PET-101",name:"Sample Client",contact:"0917-555-1234",addr:"Basak, Lapu-Lapu City",service:"Aircon Cleaning (General / Chemical)",date:"2026-12-07 09:00 AM",notes:"2HP Split Inverter",status:"Pending"}
+    ]
+  };
+  const save=()=>{try{localStorage.setItem("pet_hvac_v3",JSON.stringify(st))}catch(e){alert("Storage full! Delete old photos first.")}};
+  let tab="home",isAdmin=false;
+
+  function el(t,p,...k){
+    const n=document.createElement(t);
+    if(p)Object.entries(p).forEach(([x,v])=>{
+      if(x==="className")n.className=v;
+      else if(x.startsWith("on"))n.addEventListener(x.slice(2).toLowerCase(),v);
+      else if(x==="style")Object.assign(n.style,v);
+      else n[x]=v;
+    });
+    k.flat().forEach(c=>{if(c!=null)n.appendChild(typeof c==="string"?document.createTextNode(c):c)});
+    return n;
+  }
+
+  function compressImg(file,cb){
+    const r=new FileReader();
+    r.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        const c=document.createElement("canvas");
+        const sc=Math.min(1,720/img.width);
+        c.width=img.width*sc;c.height=img.height*sc;
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        cb(c.toDataURL("image/jpeg",0.78));
+      };
+      img.src=e.target.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  function render(){
+    document.body.innerHTML="";
+    const phone=el("div",{className:"phone"});
+    document.body.appendChild(phone);
+    phone.appendChild(el("div",{className:"hdr"},
+      el("h1",null,"P.E.T MECHANICAL & ELECTRICAL SERVICES"),
+      el("p",null,"\u2302 "+st.address+" • Always Open")
+    ));
+    const content=el("div",{className:"content"});
+    phone.appendChild(content);
+
+    if(tab==="home"){
+      content.appendChild(el("div",{className:"card"},
+        el("div",{className:"title"},"Brand New Aircon Units Available"),
+        el("p",{style:{fontSize:"11px",color:"#cbd5e1"}},"Authorized supply & installation on selected brands:"),
+        el("div",{className:"brands"},
+          el("div",{className:"bcard"},el("strong",null,"DAIKIN"),el("span",null,"Inverter Split")),
+          el("div",{className:"bcard"},el("strong",null,"CONDURA"),el("span",null,"Window & Split")),
+          el("div",{className:"bcard"},el("strong",null,"MATRIX"),el("span",null,"Eco Series"))
+        ),
+        el("a",{className:"call-box",href:"tel:"+st.hotline.replace(/\s+/g,"")},
+          el("span",null,"For more information, please call:"),
+          el("span",null,"\u260E "+st.hotline)
+        ),
+        el("div",{style:{fontSize:"10px",color:"#94a3b8",marginTop:"6px",textAlign:"center"}},"Alt Hotlines: "+st.altPhones),
+        el("div",{className:"links-row"},
+          el("a",{className:"lbtn",href:"https://petmechanicalandelectricalservices.com",target:"_blank"},"Official Website"),
+          el("a",{className:"lbtn",href:"https://facebook.com",target:"_blank"},"Watch FB Reel")
+        )
+      ));
+
+      const fSvc=el("select",null,st.services.map(s=>el("option",{value:s.name},s.name+" ("+s.price+")")));
+      const fName=el("input",{placeholder:"Full Name (e.g. Maria Santos)"});
+      const fPhone=el("input",{placeholder:"Mobile Number (e.g. 0917-123-4567)"});
+      const fAddr=el("input",{placeholder:"Complete Address (Lapu-Lapu / Cebu / Mandaue / Cordova / Consolacion)"});
+      const fDate=el("input",{type:"datetime-local"});
+      const fNotes=el("textarea",{rows:2,placeholder:"Unit HP, water pump details, or proposal notes..."});
+
+      content.appendChild(el("div",{className:"card"},
+        el("div",{className:"title"},"Book a Service / Appointment"),
+        el("label",null,"Select Service (Starts at PHP 500)"),fSvc,
+        el("label",null,"Customer Name"),fName,
+        el("label",null,"Contact Number"),fPhone,
+        el("label",null,"Service Location / Address"),fAddr,
+        el("label",null,"Preferred Date & Time"),fDate,
+        el("label",null,"Additional Details / Notes"),fNotes,
+        el("button",{className:"btn",onClick:()=>{
+          if(!fName.value.trim()||!fPhone.value.trim())return alert("Please enter your Name and Contact Number.");
+          const id="PET-"+(101+st.bookings.length);
+          st.bookings.unshift({id,name:fName.value.trim(),contact:fPhone.value.trim(),addr:fAddr.value.trim()||"Lapu-Lapu City",service:fSvc.value,date:fDate.value?fDate.value.replace("T"," "):"ASAP / Flexible",notes:fNotes.value.trim()||"None",status:"Pending"});
+          save();
+          alert("Booking Sent to P.E.T Dispatch! Ref: "+id+"\nWe will call you shortly.");
+          tab="inbox";render();
+        }},"SUBMIT BOOKING REQUEST")
+      ));
+    }
+
+    if(tab==="units"){
+      st.gallery.forEach(item=>{
+        content.appendChild(el("div",{className:"card"},
+          item.img?el("img",{className:"gal-img",src:item.img}):null,
+          el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},
+            el("strong",{style:{color:"#38bdf8",fontSize:"15px"}},item.title),
+            el("span",{style:{background:"#059669",padding:"2px 8px",borderRadius:"999px",fontSize:"10px",fontWeight:"800"}},item.price)
+          ),
+          el("p",{style:{fontSize:"12px",color:"#cbd5e1",marginTop:"4px"}},item.desc)
+        ));
+      });
+      content.appendChild(el("a",{className:"call-box",href:"tel:"+st.hotline.replace(/\s+/g,"")},
+        el("span",null,"For more information, please call:"),
+        el("span",null,"\u260E "+st.hotline)
+      ));
+    }
+
+    if(tab==="inbox"){
+const box=el("div",{className:"card"},el("div",{className:"title"},"Customer Service Bookings ("+st.bookings.length+")"));
+st.bookings.forEach((b,i)=>{
+box.appendChild(el("div",{className:"item"},
+el("div",{style:{display:"flex",justifyContent:"space-between",marginBottom:"4px"}},
+el("strong",{style:{color:"#38bdf8"}},b.id+" • "+b.service),
+el("span",{style:{background:b.status==="Confirmed"?"#059669":"#0284c7",padding:"2px 7px",borderRadius:"999px",fontSize:"10px",fontWeight:"800"}},b.status)
+),
+el("div",null,"Client: "+b.name+" ("+b.contact+")"),
+el("div",null,"Area: "+b.addr),
+el("div",null,"Schedule: "+b.date),
+el("div",{style:{color:"#94a3b8"}},"Notes: "+b.notes),
+el("div",{style:{display:"flex",gap:"6px",marginTop:"8px"}},
+el("button",{className:"btn btn-sm",onClick:()=>{st.bookings[i].status="Confirmed";save();render()}},"Confirm"),
+el("button",{className:"btn btn-sm",style:{background:"#334155",color:"#fff"},onClick:()=>{st.bookings.splice(i,1);save();render()}},"Delete")
+)
+));
+});
+content.appendChild(box);
+}
+if(tab==="admin"){
+if(!isAdmin){
+const pinIn=el("input",{type:"password",placeholder:"Enter Admin PIN (Default: 1234)"});
+content.appendChild(el("div",{className:"card"},
+el("div",{className:"title"},"P.E.T Admin Login"),
+el("p",{style:{fontSize:"12px",color:"#94a3b8",marginBottom:"8px"}},"Log in to upload product & service photos, manage rates, or update hotlines."),
+pinIn,
+el("button",{className:"btn",onClick:()=>{if(pinIn.value==="1234"){isAdmin=true;render()}else alert("Invalid PIN (Use 1234)")}},"LOGIN TO ADMIN PANEL")
+));
+} else {
+let imgData="";
+const pFile=el("input",{type:"file",accept:"image/*"});
+const prev=el("img",{className:"prev-img"});
+pFile.addEventListener("change",e=>{
+const f=e.target.files[0];
+if(!f)return;
+compressImg(f,url=>{imgData=url;prev.src=url;prev.style.display="block"});
+});
+const pTitle=el("input",{placeholder:"Title (e.g. Daikin 1.5HP Inverter / Multi-Unit Install)"});
+const pPrice=el("input",{placeholder:"Price Tag (e.g. PHP 28,500 or PHP 500 Service)"});
+const pDesc=el("input",{placeholder:"Details (e.g. Lapu-Lapu City Installation)"});
+const upCard=el("div",{className:"card"},
+el("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"8px"}},
+el("div",{className:"title",style:{marginBottom:"0"}},"1. Upload Product & Service Photos"),
+el("button",{className:"btn btn-sm",style:{background:"#334155",color:"#fff"},onClick:()=>{isAdmin=false;render()}},"Logout")
+),
+el("label",null,"Choose Photo from Phone / PC"),pFile,prev,
+el("label",null,"Photo Title"),pTitle,
+el("label",null,"Price / Rate"),pPrice,
+el("label",null,"Description"),pDesc,
+el("button",{className:"btn",onClick:()=>{
+if(!pTitle.value.trim())return alert("Enter a title first.");
+st.gallery.unshift({title:pTitle.value.trim(),price:pPrice.value.trim()||"Call for Price",desc:pDesc.value.trim()||"P.E.T Mechanical & Electrical Services",img:imgData});
+save();alert("Photo uploaded to Products & Gallery!");tab="units";render();
+}},"UPLOAD PHOTO TO GALLERY")
+);
+st.gallery.forEach((g,i)=>{
+upCard.appendChild(el("div",{className:"item",style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},
+el("div",null,el("strong",null,g.title),el("div",{style:{color:"#38bdf8"}},g.price+(g.img?" • [Has Photo]":""))),
+el("button",{className:"btn btn-sm",style:{background:"#7f1d1d",color:"#fff"},onClick:()=>{st.gallery.splice(i,1);save();render()}},"Delete")
+));
+});
+content.appendChild(upCard);
+const sName=el("input",{placeholder:"New Service Name (e.g. Cassette Cleaning)"});
+const sPrice=el("input",{placeholder:"Rate (e.g. PHP 1,200)"});
+const svcCard=el("div",{className:"card"},
+el("div",{className:"title"},"2. Service Types & Rates Setup"),
+sName,el("div",{style:{marginTop:"6px"}},sPrice),
+el("button",{className:"btn",onClick:()=>{
+if(!sName.value.trim())return;
+st.services.push({name:sName.value.trim(),price:sPrice.value.trim()||"PHP 500 starting"});
+save();render();
+}},"+ ADD SERVICE & PRICE")
+);
+st.services.forEach((s,i)=>{
+svcCard.appendChild(el("div",{className:"item",style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},
+el("div",null,el("strong",null,s.name),el("div",{style:{color:"#38bdf8"}},s.price)),
+el("button",{className:"btn btn-sm",style:{background:"#7f1d1d",color:"#fff"},onClick:()=>{st.services.splice(i,1);save();render()}},"X")
+));
+});
+content.appendChild(svcCard);
+}
+}
+phone.appendChild(el("div",{className:"nav"},
+el("button",{className:"nbtn"+(tab==="home"?" on":""),onClick:()=>{tab="home";render()}},"BOOK NOW"),
+el("button",{className:"nbtn"+(tab==="units"?" on":""),onClick:()=>{tab="units";render()}},"PRODUCTS & GALLERY"),
+el("button",{className:"nbtn"+(tab==="inbox"?" on":""),onClick:()=>{tab="inbox";render()}},"BOOKINGS ("+st.bookings.length+")"),
+el("button",{className:"nbtn"+(tab==="admin"?" on":""),onClick:()=>{tab="admin";render()}},"ADMIN LOGIN")
+));
+}
+render();
+})();
+
+
+

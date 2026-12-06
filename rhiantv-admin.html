@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>RhianTv Gold - Master Admin Studio</title>
+<style>
+:root{--accent:#ffd700;--bg:#020203;--panel:#0e0e13}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:var(--bg);color:#fff;display:flex;min-height:100vh}
+#lock{position:fixed;inset:0;background:#020203;z-index:99;display:flex;align-items:center;justify-content:center}
+.lbox{background:#121217;border:2px solid var(--accent);border-radius:16px;padding:26px;width:310px;text-align:center}
+.side{width:240px;background:var(--panel);border-right:1.5px solid var(--accent);padding:16px 12px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.logo{background:linear-gradient(145deg,#fff,var(--accent),#8a6212);color:#000;font-weight:900;padding:12px;border-radius:12px;text-align:center;border:1px solid #fff;margin-bottom:6px}
+.nav{padding:10px 12px;border-radius:9px;color:#a1a1aa;font-weight:700;font-size:13px;cursor:pointer;border:1px solid transparent;display:flex;justify-content:space-between}
+.nav.active,.nav:hover{background:rgba(255,215,0,.15);color:var(--accent);border-color:var(--accent)}
+.tag{font-size:10px;padding:2px 7px;border-radius:999px;font-weight:900;background:var(--accent);color:#000}
+.main{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #27272a;padding-bottom:10px}
+.card{background:#111116;border:1.5px solid var(--accent);border-radius:14px;padding:15px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpis small{color:#a1a1aa;font-size:10px;font-weight:800;text-transform:uppercase}
+.kpis h2{color:var(--accent);font-size:21px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.gbox{background:#08080b;border:1px solid #3f3f46;border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:7px}
+.gbox.on{border-color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px}
+input[type=range]{accent-color:var(--accent);width:100%}
+input[type=text],input[type=number],input[type=password],select{background:#08080b;color:#fff;border:1px solid var(--accent);border-radius:6px;padding:6px 8px;font-size:12px}
+input[type=color]{border:none;width:36px;height:26px;background:none;cursor:pointer}
+.btn{background:linear-gradient(180deg,#fff,var(--accent));color:#000;border:none;padding:7px 11px;border-radius:6px;font-weight:900;font-size:11px;cursor:pointer;text-decoration:none}
+.btn-d{background:#18181b;color:var(--accent);border:1px solid var(--accent);padding:6px 10px;border-radius:6px;font-weight:800;font-size:11px;cursor:pointer}
+.btn-r{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;padding:5px 8px;border-radius:6px;font-weight:800;font-size:11px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #1f1f24}
+th{color:var(--accent);font-size:11px;text-transform:uppercase}
+.chart{display:flex;align-items:flex-end;gap:12px;height:125px;padding-top:14px;border-bottom:1px solid #27272a}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:34px;background:linear-gradient(180deg,#fff,var(--accent));border-radius:5px 5px 0 0}
+.log{background:#000;border:1px solid #27272a;border-radius:8px;padding:9px;font-family:Consolas,monospace;font-size:11px;color:#4ade80;max-height:85px;overflow-y:auto}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div class="lbox">
+    <div class="logo">RHIAN TV GOLD<br>ARCHITECT LOCK</div>
+    <p style="font-size:12px;color:#a1a1aa;margin:10px 0">Enter Master PIN (Default: 1234)</p>
+    <input type="password" id="pinIn" placeholder="****" style="width:100%;text-align:center;font-size:18px;letter-spacing:6px;margin-bottom:10px" onkeydown="if(event.key==='Enter')unlock()">
+    <button class="btn" style="width:100%;padding:9px" onclick="unlock()">UNLOCK STUDIO</button>
+  </div>
+</div>
+
+<div class="side">
+  <div class="logo">RHIAN TV<br>ARCHITECT STUDIO</div>
+  <div class="nav active" id="nav1" onclick="go(1)"><span>1. Games & RTP</span><span class="tag">LIVE</span></div>
+  <div class="nav" id="nav2" onclick="go(2)"><span>2. Theme & Sound</span><span class="tag">TOOLS</span></div>
+  <div class="nav" id="nav3" onclick="go(3)"><span>3. Player Manager</span><span class="tag" id="pTag">3</span></div>
+  <div class="nav" id="nav4" onclick="go(4)"><span>4. Payouts & Chart</span><span class="tag" id="payTag">2</span></div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
+    <a href="rhiantv-lobby.html" target="_blank" class="btn" style="text-align:center">OPEN PLAYER LOBBY</a>
+    <button class="btn-d" onclick="exportCsv()">EXPORT CSV</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="top">
+    <div><h1 id="hTitle" style="font-size:19px;color:var(--accent)">1. Game Catalog & RTP Control</h1><small style="color:#a1a1aa">Synced Live with rhiantv-lobby.html</small></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="topStat" style="background:#000;border:1px solid var(--accent);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800">NET: PHP 77,200</span>
+      <button class="btn-d" onclick="lock.style.display='flex'">LOCK</button>
+    </div>
+  </div>
+
+  <div id="v1" style="display:flex;flex-direction:column;gap:12px">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <strong style="color:var(--accent)">Fetch From Provider Pool / Add Custom Game</strong>
+        <div style="display:flex;gap:6px">
+          <select id="provPick">
+            <option value="Boxing King|94|High">JILI - Boxing King (94% RTP)</option>
+            <option value="Crazy 777|95|Medium">JILI - Crazy 777 (95% RTP)</option>
+            <option value="Mega Ace|93.5|High">JILI - Mega Ace (93.5% RTP)</option>
+            <option value="Money Coming|96|Low">JILI - Money Coming (96% RTP)</option>
+            <option value="Color Game Live|92|Medium">PH Live - Color Game (92% RTP)</option>
+          </select>
+          <button class="btn" onclick="fetchGame()">+ PULL TO LOBBY</button>
+        </div>
+      </div>
+      <div class="row">
+        <input type="text" id="custName" placeholder="Custom cabinet name (e.g. Mactan Gold 888)..." style="flex:1">
+        <button class="btn-d" onclick="addCust()">+ ADD CUSTOM</button>
+        <button class="btn" onclick="saveAll()">SYNC TO LOBBY</button>
+      </div>
+    </div>
+    <div class="card"><strong style="color:var(--accent)">Active Lobby Cabinets & Individual RTP Sliders</strong><div class="rgrid" id="rgrid"></div></div>
+  </div>
+
+  <div id="v2" style="display:none;flex-direction:column;gap:12px">
+    <div class="grid2">
+      <div class="card">
+        <strong style="color:var(--accent)">4K Theme & Color Customizer</strong>
+        <div class="row" style="margin-top:10px"><span>Primary Accent:</span><input type="color" id="cAcc" value="#ffd700" oninput="setTheme()"></div>
+        <div class="row" style="margin-top:8px"><span>Gloss Background:</span><input type="color" id="cBg" value="#020203" oninput="setTheme()"></div>
+        <div class="row" style="margin-top:8px"><span>Panel Surface:</span><input type="color" id="cPan" value="#0e0e13" oninput="setTheme()"></div>
+        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn" onclick="pTheme('#ffd700','#020203','#0e0e13','Royal Gold')">4K Royal Gold</button>
+          <button class="btn-d" onclick="pTheme('#10b981','#020806','#071712','Emerald VIP')">Emerald VIP</button>
+          <button class="btn-d" onclick="pTheme('#f43f5e','#090204','#17060b','Crimson Dragon')">Crimson Dragon</button>
+          <button class="btn-d" onclick="pTheme('#38bdf8','#02060a','#07121c','Cyber Diamond')">Cyber Diamond</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="color:var(--accent)">WebAudio Sound Studio</strong>
+        <div class="row" style="margin-top:10px"><span>Volume: <b id="vTxt" style="color:var(--accent)">80%</b></span><input type="range" min="0" max="100" value="80" id="sVol" style="width:140px" oninput="vTxt.innerText=this.value+'%';saveAll()"></div>
+        <div class="row" style="margin-top:8px"><span>Pitch: <b id="pTxt" style="color:var(--accent)">1.0x</b></span><input type="range" min="0.6" max="1.6" step="0.1" value="1.0" id="sPit" style="width:140px" oninput="pTxt.innerText=this.value+'x';saveAll()"></div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="btn-d" onclick="sfx('spin')">Test Spin</button>
+          <button class="btn" onclick="sfx('win')">Test Big Win</button>
+          <button class="btn-d" onclick="sfx('coin')">Test Coin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v3" style="display:none;flex-direction:column;gap:12px">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px"><strong style="color:var(--accent)">Register New Player / Sub-Agent</strong><input type="text" id="qPlay" placeholder="Search username..." oninput="render()"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" id="nUser" placeholder="Username" style="flex:1">
+        <select id="nTier"><option>Bronze</option><option>Gold VIP</option><option>Diamond VIP</option><option>Master Agent</option></select>
+        <input type="number" id="nBal" value="1000" style="width:100px">
+        <button class="btn" onclick="addPlayer()">+ CREATE</button>
+      </div>
+    </div>
+    <div class="card">
+      <strong style="color:var(--accent)">Player Directory & Wallet Controls</strong>
+
+Username    Tier    Balance    Status    Actions
+
+Total Cash-InPHP 125,400
+Total Cash-OutPHP 48,200
+Net ProfitPHP 77,200
+Pending Payouts2
+
+
+
+GCash / Maya Payout Queue
+
+User    Amount    Decision
+
++ Simulate PHP 5,000 GCash Cash-In
+
+7-Day Net House Yield (PHP)
+
+Architectural Master Console
+const INIT = {
+games:[{name:'Super Ace Deluxe',rtp:94,vol:'High',enabled:true},{name:'Fortune Gems',rtp:95,vol:'Medium',enabled:true},{name:'Golden Empire',rtp:93,vol:'High',enabled:true}],
+players:[{name:'RhianTv',tier:'Diamond VIP',bal:25000,active:true},{name:'CebuGamer88',tier:'Gold VIP',bal:4200,active:true},{name:'LapuLapuKing',tier:'Bronze',bal:850,active:false}],
+payouts:[{user:'CebuGamer88 (GCash)',amt:2500},{user:'RhianTv (Maya)',amt:5000}],
+finance:{cashIn:125400,cashOut:48200,days:[14,19,16,24,21,29,34]},
+theme:{accent:'#ffd700',bg:'#020203',panel:'#0e0e13'},
+audio:{vol:80,pitch:1.0}
+};
+let st = JSON.parse(localStorage.getItem('rhian_master_v2')||'null') || INIT;
+function log(m){ alog.innerHTML='['+new Date().toLocaleTimeString()+'] '+m+'
+'+alog.innerHTML; }
+function saveAll(){ st.audio={vol:Number(sVol.value),pitch:Number(sPit.value)}; localStorage.setItem('rhian_master_v2',JSON.stringify(st)); }
+function unlock(){ if(pinIn.value==='1234'){ lock.style.display='none'; pinIn.value=''; sfx('coin'); log('Admin Studio unlocked.'); } else alert('Wrong PIN (Use 1234)'); }
+function go(n){ for(let i=1;i<=4;i++){ document.getElementById('v'+i).style.display=(i===n)?'flex':'none'; document.getElementById('nav'+i).classList.toggle('active',i===n); } hTitle.innerText=['1. Game Catalog & RTP Control','2. 4K Theme & WebAudio Studio','3. Player & Agent Management','4. GCash/Maya Payouts & Analytics'][n-1]; }
+function render(){
+st = JSON.parse(localStorage.getItem('rhian_master_v2')||'null') || st;
+pTag.innerText=st.players.length; payTag.innerText=st.payouts.length;
+const net=st.finance.cashIn-st.finance.cashOut; topStat.innerText='NET: PHP '+net.toLocaleString();
+rgrid.innerHTML=st.games.map((g,i)=><div class="gbox ${g.enabled?'on':''}"><div class="row"><strong style="color:var(--accent)">${g.name}</strong><button class="btn-r" onclick="delG(${i})">X</button></div><div class="row"><span>RTP: <b>${g.rtp}%</b></span><span>Edge ${(100-g.rtp).toFixed(1)}%</span></div><input type="range" min="80" max="98" step="0.5" value="${g.rtp}" oninput="st.games[${i}].rtp=Number(this.value);saveAll();render()"><div class="row"><span>${g.enabled?'LIVE':'HIDDEN'}</span><button class="btn-d" onclick="st.games[${i}].enabled=!st.games[${i}].enabled;saveAll();render()">${g.enabled?'Disable':'Enable'}</button></div></div>).join('');
+const q=(qPlay.value||'').toLowerCase();
+pTbl.innerHTML=st.players.filter(p=>p.name.toLowerCase().includes(q)).map((p,i)=><tr><td><b>${p.name}</b></td><td style="color:var(--accent)">${p.tier}</td><td style="font-weight:800">PHP ${p.bal.toLocaleString()}</td><td>${p.active?'Active':'Frozen'}</td><td><button class="btn" onclick="adj(${i},500)">+500</button> <button class="btn-d" onclick="adj(${i},-500)">-500</button> <button class="btn-d" onclick="tier(${i})">Tier</button> <button class="btn-r" onclick="ban(${i})">${p.active?'Ban':'Unban'}</button></td></tr>).join('');
+kIn.innerText='PHP '+st.finance.cashIn.toLocaleString(); kOut.innerText='PHP '+st.finance.cashOut.toLocaleString(); kNet.innerText='PHP '+net.toLocaleString(); kPend.innerText=st.payouts.length;
+payTbl.innerHTML=st.payouts.length?st.payouts.map((x,i)=><tr><td>${x.user}</td><td style="color:var(--accent);font-weight:800">PHP ${x.amt.toLocaleString()}</td><td><button class="btn" onclick="okPay(${i})">Approve</button> <button class="btn-r" onclick="noPay(${i})">Reject</button></td></tr>).join(''):'All payouts cleared';
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], mx=Math.max(...st.finance.days,1);
+chart.innerHTML=st.finance.days.map((v,idx)=><div class="bcol"><small style="color:var(--accent);font-size:10px">${v}k</small><div class="bar" style="height:${Math.round((v/mx)*90)}px"></div><small style="color:#a1a1aa;font-size:10px">${days[idx]}</small></div>).join('');
+}
+function fetchGame(){ const p=provPick.value.split('|'); if(st.games.some(g=>g.name===p[0])) return log(p[0]+' already in lobby.'); st.games.push({name:p[0],rtp:Number(p[1]),vol:p[2],enabled:true}); saveAll(); render(); sfx('coin'); log('Fetched '+p[0]); }
+function addCust(){ const n=custName.value.trim(); if(!n) return; st.games.push({name:n,rtp:94,vol:'Medium',enabled:true}); custName.value=''; saveAll(); render(); sfx('coin'); log('Added '+n); }
+function delG(i){ st.games.splice(i,1); saveAll(); render(); log('Game removed.'); }
+function addPlayer(){ const n=nUser.value.trim(); if(!n) return; st.players.unshift({name:n,tier:nTier.value,bal:Number(nBal.value)||0,active:true}); nUser.value=''; saveAll(); render(); sfx('coin'); log('Created player '+n); }
+function adj(i,d){ st.players[i].bal=Math.max(0,st.players[i].bal+d); saveAll(); render(); sfx('coin'); log('Adjusted '+st.players[i].name); }
+function tier(i){ const t=['Bronze','Gold VIP','Diamond VIP','Master Agent']; st.players[i].tier=t[(t.indexOf(st.players[i].tier)+1)%t.length]; saveAll(); render(); }
+function ban(i){ st.players[i].active=!st.players[i].active; saveAll(); render(); }
+function okPay(i){ const p=st.payouts.splice(i,1)[0]; st.finance.cashOut+=p.amt; saveAll(); render(); sfx('win'); log('Approved payout PHP '+p.amt); }
+function noPay(i){ st.payouts.splice(i,1); saveAll(); render(); }
+function simIn(){ st.finance.cashIn+=5000; st.finance.days[6]+=5; saveAll(); render(); sfx('coin'); log('+PHP 5,000 Cash-In'); }
+function applyT(t){ document.documentElement.style.setProperty('--accent',t.accent); document.documentElement.style.setProperty('--bg',t.bg); document.documentElement.style.setProperty('--panel',t.panel); cAcc.value=t.accent; cBg.value=t.bg; cPan.value=t.panel; }
+function setTheme(){ st.theme={accent:cAcc.value,bg:cBg.value,panel:cPan.value}; applyT(st.theme); saveAll(); }
+function pTheme(a,b,p,l){ st.theme={accent:a,bg:b,panel:p}; applyT(st.theme); saveAll(); sfx('spin'); log('Theme: '+l); }
+function exportCsv(){ const csv='Username,Tier,Balance,Status\n'+st.players.map(p=>p.name+','+p.tier+','+p.bal+','+(p.active?'Active':'Frozen')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='rhiantv-players.csv'; a.click(); }
+function sfx(type){ const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain(),v=(Number(sVol.value)/100)0.25,p=Number(sPit.value); o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(v,c.currentTime); if(type==='spin'){o.type='triangle';o.frequency.setValueAtTime(280p,c.currentTime);o.frequency.exponentialRampToValueAtTime(520p,c.currentTime+0.15);} if(type==='coin'){o.type='sine';o.frequency.setValueAtTime(980p,c.currentTime);o.frequency.setValueAtTime(1320p,c.currentTime+0.08);} if(type==='win'){o.type='square';o.frequency.setValueAtTime(523p,c.currentTime);o.frequency.setValueAtTime(784p,c.currentTime+0.15);o.frequency.setValueAtTime(1046p,c.currentTime+0.3);} o.start(); o.stop(c.currentTime+(type==='win'?0.42:0.16)); }
+window.addEventListener('storage',render);
+applyT(st.theme); sVol.value=st.audio.vol; vTxt.innerText=st.audio.vol+'%'; sPit.value=st.audio.pitch; pTxt.innerText=st.audio.pitch+'x';
+render(); log('Master Studio v2.0 Clean Build Ready.');
+
+
+
